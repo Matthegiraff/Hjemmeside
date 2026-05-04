@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tabs eksempel</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f5f5f5;
+  padding: 30px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 2px solid #ddd;
+}
+
+.tab-btn {
+  padding: 12px 18px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.tab-btn.active {
+  color: #007BFF;
+  font-weight: bold;
+}
+
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: #007BFF;
+}
+
+/* Indhold */
+.tab-content {
+  display: none;
+  background: white;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  max-width: 800px;
+}
+
+.tab-content.show {
+  display: block;
+}
+
+/* Subtabs */
+.subtabs {
+  display: flex;
+  margin-top: 10px;
+  border-bottom: 1px solid #ccc;
+  flex-wrap: wrap;
+}
+
+.subtab-btn {
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.subtab-btn.active {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.subtab-content {
+  display: none;
+  padding: 15px 0;
+}
+
+.subtab-content.show {
+  display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="tabs">
+  <button class="tab-btn" onclick="openTab(event, 'tab1')">Hvad er Kom/IT?</button>
+  <button class="tab-btn" onclick="openTab(event, 'tab2')">Begreber og tips</button>
+  <button class="tab-btn" onclick="openTab(event, 'tab3')">Eksamen</button>
+</div>
+
+<!-- TAB 1 -->
+<div id="tab1" class="tab-content">
+  <h2>Hvad er Kom/IT?&nbsp;</h2>
+  <p>Denne hjemmeside har til formål at hjælpe dig med at finde ud af hvad faget kommunikation og IT handler om.</p>
+  <p>Faget byder på mange forskellige emner og begreber som handler om hvordan vi kommunikerer forskellige ting ved hjælp af forskellige medier.</p>
+  <p>Du har som standard faget på C-niveau, hvilket denne hjemmeside kan hjælpe med. På de andre sider finder du forklaringer på nogle begreber som er gode at kende i faget. Der er også en lille guide til hvad eksamen i faget handler om.</p>
+</div>
+
+<!-- TAB 2 -->
+<div id="tab2" class="tab-content">
+
+  <h2>Begreber</h2>
+
+  <div class="subtabs">
+    <button class="subtab-btn" onclick="openSubTab('s1', event)">Problemformulering</button>
+    <button class="subtab-btn" onclick="openSubTab('s2', event)">Problemanalyse</button>
+    <button class="subtab-btn" onclick="openSubTab('s3', event)">Afsender</button>
+    <button class="subtab-btn" onclick="openSubTab('s4', event)">Målgruppe</button>
+    <button class="subtab-btn" onclick="openSubTab('s5', event)">Kommunikationsstrategi</button>
+    <button class="subtab-btn" onclick="openSubTab('s6', event)">Medievalg og design</button>
+    <button class="subtab-btn" onclick="openSubTab('s7', event)">Feedback</button>
+  </div>
+
+  <div id="s1" class="subtab-content">
+    <p><b>Problemformulering:</b> Problemformuleringen er det centrale spørgsmål i dit projekt. Det er her, du tydeligt formulerer, hvad du vil undersøge eller finde svar på. En god problemformulering er vigtig, fordi den styrer hele dit arbejde og hjælper dig med at holde fokus. Den skal være præcis og realistisk at besvare.</p>
+  </div>
+
+  <div id="s2" class="subtab-content">
+    <p><b>Problemanalyse:</b> Problemanalysen handler om at gå i dybden med din problemformulering. Her undersøger du baggrunden for problemet og prøver at forstå, hvorfor det opstår, og hvilke faktorer der spiller ind. Det giver et bedre grundlag for at finde løsninger.</p>
+  </div>
+
+  <div id="s3" class="subtab-content">
+    <p><b>Afsender:</b> Afsenderen er den person, virksomhed eller organisation, der står bag budskabet. Det er vigtigt, fordi det påvirker, hvordan budskabet bliver opfattet, og hvor troværdigt det virker.</p>
+  </div>
+
+  <div id="s4" class="subtab-content">
+    <p><b>Målgruppe:</b> Målgruppen er de mennesker, som dit budskab er rettet mod. Det kan en eller flere befolkningsgrupper eller folk med en bestemt alder eller profession. Så længe de har relevans for dit budskab og dit produkt.</p>
+    <p>Dit produkt burde også være baseret på din målgruppe. Forskellige målgrupper foretrækker forskellige ting og måder at udfolde sig på.</p>
+  </div>
+
+  <div id="s5" class="subtab-content">
+    <p><b>Kommunikationsstrategi:</b> Kommunikationsstrategien er din plan for, hvordan du vil formidle dit budskab. Du skal tage stilling til, hvad du vil sige, hvordan du vil sige det, og hvor det skal vises, så det passer til målgruppen.</p>
+  </div>
+
+  <div id="s6" class="subtab-content">
+    <p><b>Medievalg og design:</b> Her vælger du, hvilket medie du vil bruge, og hvordan det skal se ud. Designet, herunder farver, layout og billeder, skal gøre dit produkt overskueligt og understøtte budskabet.</p>
+  </div>
+
+  <div id="s7" class="subtab-content">
+    <p><b>Feedback:</b> Feedback er de reaktioner, du får fra andre på dit arbejde. Det hjælper dig med at forbedre dit produkt og opdage ting, du måske ikke selv har lagt mærke til.</p>
+    <p>De fleste opgaver hvor du skal lave et eller flere produkter vil højst sandsynligt have, at du får feedback fra andre. Feedbacken kan hjælpe dig med at gøre dit produkt bedre, hvis du har overset noget.</p>
+  </div>
+
+</div>
+
+<!-- TAB 3 -->
+<div id="tab3" class="tab-content">
+  <h2>Eksamen i Kom/IT C</h2>
+
+  <p>Eksamen i Kommunikation og IT består af flere elementer. Som standard skal du skrive en eksamensrapport og lave nogle medieprodukter som hænger sammen i en samlet aflevering. Du kan dog ende med at trække faget som et eksamensfag hvilket betyder at du skal op og forsvare din opgave i en mundtlig situation.</p>
+
+  <h2>Den skriftlige rapport</h2>
+  <p>Rapporten er en af de første større opgaver som du får givet her på skolen. Opgaven kræver at du laver 2 eller flere medieprodukter som skal hjælpe den afsender som du vælger, med et budskab inden for en kampagne. Derudover skal I skrive en rapport på omkring 12 normalsider alt efter hvor mange I er i gruppen. Rapporten skal indeholde en masse underpunkter som beskriver jeres produkter og den proces som ligger bag.</p>
+
+  <p>Mange af punkterne er beskrevet under begrebssiden.</p>
+
+  <h2>Den mundtlige eksamen</h2>
+  <p>I slutningen af 1.G skal du til eksamen i et af dine C-fag. En af dem kan være Kom/IT. Det er en mundtlig eksamen, hvor du skal op og forsvare din rapport. Her handler det om at kende sit stof og vide hvad opgaven har handlet om. Eksaminatorerne kommer til at spørge ind til jeres arbejde på flere forskellige måder.</p>
+</div>
+
+<script>
+function openTab(event, tabId) {
+  document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("show"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(tabId).classList.add("show");
+  event.target.classList.add("active");
+
+  if (tabId === "tab2") {
+    openSubTab("s1");
+  }
+}
+
+function openSubTab(id, event) {
+  document.querySelectorAll(".subtab-content").forEach(s => s.classList.remove("show"));
+  document.querySelectorAll(".subtab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("show");
+  if (event) event.target.classList.add("active");
+}
+
+document.querySelector(".tab-btn").click();
+openSubTab("s1");
+</script>
+
+</body>
+</html>
